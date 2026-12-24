@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Привет, мир! — справочник формул для 10 класса профильной физико-математики: физика, алгебра, геометрия, информатика. Одновременно с поиском формулы подсказывает нейросеть, работающая в браузере.">
 <title>Привет, мир! — Справочник формул для 10 класса</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
 :root{
   --bg:#0a0e1a; --bg2:#0e1424;
   --card:rgba(255,255,255,.045); --card-h:rgba(255,255,255,.075);
   --ink:#ede9dc; --muted:#8d94a8; --line:rgba(255,255,255,.085);
   --gold:#f0b45a;
-  --physics:#38bdf8; --algebra:#fbbf24; --geometry:#34d399; --informatics:#b79fff;
+  --physics:#38bdf8; --algebra:#fbbf24; --geometry:#34d399; --informatics:#b79fff; --trigonometry:#fb7185; --constants:#f0b45a;
   --radius:18px; --serif:Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box}
@@ -106,6 +108,8 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var
 .pill.on[data-subject="algebra"]{background:var(--algebra);}
 .pill.on[data-subject="geometry"]{background:var(--geometry);}
 .pill.on[data-subject="informatics"]{background:var(--informatics);}
+.pill.on[data-subject="trigonometry"]{background:var(--trigonometry);}
+.pill.on[data-subject="constants"]{background:var(--constants);}
 
 .main{max-width:1240px; margin:0 auto; padding:26px 22px 90px;}
 .toolbar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:16px;}
@@ -137,6 +141,8 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var
 [data-subject="algebra"]{--card-accent:var(--algebra);}
 [data-subject="geometry"]{--card-accent:var(--geometry);}
 [data-subject="informatics"]{--card-accent:var(--informatics);}
+[data-subject="trigonometry"]{--card-accent:var(--trigonometry);}
+[data-subject="constants"]{--card-accent:var(--constants);}
 .card-top{display:flex; align-items:center; gap:.5rem;}
 .chip{
   flex:none; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
@@ -211,6 +217,104 @@ footer .db-list span{border:1px solid var(--line); border-radius:6px; padding:.2
   .f-formula{font-size:1.12rem}
   .modal{padding:22px 18px}
 }
+/* ── Light theme ── */
+body.light{
+  --bg:#f6f3ec; --bg2:#ffffff;
+  --card:rgba(0,0,0,.035); --card-h:rgba(0,0,0,.06);
+  --ink:#1a130a; --muted:#6d6473; --line:rgba(0,0,0,.12);
+  color:var(--ink);
+}
+body.light body::before{display:none;}
+body.light .noise{opacity:.12;}
+body.light .hero p.lede{color:#574d4a;}
+body.light .search-box{background:rgba(0,0,0,.04);}
+body.light .search-box:focus-within{border-color:rgba(180,83,10,.55); background:#fff; box-shadow:0 10px 34px rgba(0,0,0,.12);}
+body.light .ai-chip{background:rgba(0,0,0,.06); border-color:var(--line);}
+body.light .ai-chip.off{color:#5c5344;}
+body.light .ai-chip.loading{color:#b4530a;}
+body.light .ai-chip.ready{color:#0f766e; border-color:rgba(15,118,110,.4); background:rgba(15,118,110,.08);}
+body.light .ai-chip.err{color:#b91c1c;}
+body.light .stat{background:rgba(0,0,0,.04); color:#4a4440;}
+body.light .stat b{color:#1a130a;}
+body.light .subject-pills .pill{border-color:var(--line); background:rgba(0,0,0,.04); color:#5c5344;}
+body.light .subject-pills .pill.on{color:#fff;}
+body.light .nav-sticky{background:rgba(246,243,236,.85); border-color:var(--line);}
+body.light .nav-brand b{color:#1a130a;}
+body.light .nav-brand small{color:#6d6473;}
+body.light .crumb{color:#6d6473;}
+body.light .crumb b{color:#1a130a;}
+body.light .clear-btn{border-color:var(--line); background:rgba(0,0,0,.04); color:#5c5344;}
+body.light .clear-btn:hover{color:#1a130a; border-color:rgba(0,0,0,.25);}
+body.light .cat-chip{border-color:var(--line); color:#5c5344;}
+body.light .cat-chip.on{background:var(--ink); color:#fff;}
+body.light .card{background:linear-gradient(180deg, #fff, rgba(0,0,0,.02)); border-color:var(--line);}
+body.light .card:hover{background:#fff; box-shadow:0 18px 44px rgba(0,0,0,.14); border-color:rgba(0,0,0,.2);}
+body.light .f-name{color:#1a130a;}
+body.light .f-formula{background:#fdf6ec; border-color:var(--line); color:#1a130a;}
+body.light .f-formula.katex{color:#1a130a !important;}
+body.light .modal{background:#ffffff; border-color:var(--line); color:#1a130a;}
+body.light .modal-formula{background:#fdf6ec; color:#1a130a; border-color:var(--line);}
+body.light .modal .src{border-top-color:var(--line);}
+body.light .modal p.desc{color:#4a4440;}
+body.light .modal-cat{color:#6d6473;}
+body.light .modal-close{border-color:var(--line); background:rgba(0,0,0,.04); color:#5c5344;}
+body.light .modal-close:hover{background:rgba(0,0,0,.08); color:#1a130a;}
+body.light .modal-tags .tag{border-color:var(--line); color:#5c5344;}
+body.light .modal .src{color:#6d6473;}
+body.light .modal .src code{color:#1a130a;}
+body.light .modal .btn-link{background:rgba(0,0,0,.05); border-color:var(--line); color:#1a130a;}
+body.light .modal .btn-copy{background:rgba(0,0,0,.05); border-color:var(--line); color:#1a130a;}
+body.light .modal .btn-copy:hover, body.light .modal .btn-link:hover{background:rgba(0,0,0,.1);}
+body.light .modal .example{background:rgba(15,118,110,.08); border-color:rgba(15,118,110,.3); color:#0f4f48;}
+body.light .modal .example .ex-label{color:#0f766e;}
+body.light footer{border-top-color:var(--line); color:#6d6473;}
+body.light footer b{color:#1a130a;}
+body.light footer .db-list span{border-color:var(--line); color:#6d6473;}
+body.light #empty-state .empty{color:#5c5344; border-color:var(--line);}
+body.light #empty-state .empty b{color:#1a130a;}
+body.light #empty-state .empty code{background:rgba(0,0,0,.05); border-color:var(--line); color:#1a130a;}
+body.light .theme-btn{border-color:var(--line); background:rgba(0,0,0,.05); color:#1a130a;}
+body.light .theme-btn:hover{background:rgba(0,0,0,.1);}
+
+/* ── New UI elements (dark default) ── */
+.theme-btn{flex:none; width:36px; height:36px; border-radius:11px; border:1px solid var(--line);
+  background:rgba(255,255,255,.05); color:var(--ink); font-size:1.15rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; transition:.15s;}
+.theme-btn:hover{background:rgba(255,255,255,.1);}
+.modal-example{display:flex; gap:.6rem; align-items:flex-start; background:rgba(45,212,191,.07);
+  border:1px solid rgba(45,212,191,.22); border-radius:12px; padding:.55rem .8rem; margin:0 0 .8rem;
+  font-size:.9rem; line-height:1.5; color:#9fe8d7;}
+.modal-example[hidden]{display:none;}
+.modal-example .ex-label{flex:none; font-size:.62rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#2dd4bf; padding-top:.2rem;}
+.modal-tags .ex-text{color:#9fe8d7;}
+.modal-example .ex-text{color:#9fe8d7;}
+.src .src-actions{display:inline-flex; gap:.5rem; margin-left:auto; align-items:center;}
+.modal .btn-copy,.modal .btn-link{flex:none; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink);
+  border-radius:8px; padding:.3rem .7rem; font-size:.78rem; font-weight:600; transition:.15s; white-space:nowrap; cursor:pointer;}
+.modal .btn-copy:hover,.modal .btn-link:hover{background:rgba(255,255,255,.1);}
+.modal .btn-link{color:#a5b4fc;}
+.empty-chips{display:flex; gap:.45rem; flex-wrap:wrap; justify-content:center; margin:-4px auto 20px; max-width:640px;}
+.empty-chips[hidden]{display:none;}
+.ec-hint{color:var(--muted); font-size:.8rem; line-height:1.7;}
+.ec-chip{border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:999px;
+  padding:.32rem .75rem; font-size:.8rem; color:var(--muted); transition:.15s;}
+.ec-chip:hover{color:var(--ink); border-color:rgba(255,255,255,.25);}
+/* ── copy-feedback toast hint ── */
+.toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:120;
+  background:#0f172a; color:#a7f3d0; border:1px solid rgba(52,211,153,.4);
+  border-radius:999px; padding:.5rem 1.1rem; font-size:.85rem; box-shadow:0 12px 40px rgba(0,0,0,.5);
+  opacity:0; transition:opacity .18s ease; pointer-events:none;}
+.toast.show{opacity:1;}
+body.light .toast{background:#0f172a; color:#a7f3d0;}
+/* ── Light theme adjustments for new elements ── */
+body.light .modal-example{background:rgba(15,118,110,.08); border-color:rgba(15,118,110,.25); color:#0f4f48;}
+body.light .modal-example .ex-label{color:#0f766e;}
+body.light .modal-example .ex-text{color:#0f4f48;}
+body.light .ec-chip{border-color:var(--line); background:rgba(0,0,0,.04); color:#5c5344;}
+body.light .ec-chip:hover{color:#1a130a; border-color:rgba(0,0,0,.25);}
+body.light .ec-hint{color:#6d6473;}
+body.light .theme-btn{color:#1a130a;}
+
 @media print{
   body{background:#fff; color:#000;}
   .noise, button, .fav-btn, .nav-sticky, .modal-backdrop{display:none !important;}
@@ -227,17 +331,12 @@ footer .db-list span{border:1px solid var(--line); border-radius:6px; padding:.2
     <div class="kicker">Справочник · 10 класс · профильный физ-мат</div>
     <h1>Привет, <span class="accent">мир!</span></h1>
     <p class="lede">Одна страница — все ключевые формулы. Ищи по слову, по теме и по смыслу: внутри работает локальная нейросеть, она поймёт запрос по описанию.</p>
-    <div class="stats">
-      <span class="stat"><b id="stat-total">—</b>формул</span>
-      <span class="stat"><b id="stat-physics">—</b>физики</span>
-      <span class="stat"><b id="stat-algebra">—</b>алгебры</span>
-      <span class="stat"><b id="stat-geometry">—</b>геометрии</span>
-      <span class="stat"><b id="stat-informatics">—</b>информатики</span>
-    </div>
+    <div class="stats" id="stats"></div>
     <div class="search-box" role="search">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16.3 16.3 20.8 20.8"/></svg>
       <input id="search-input" type="search" placeholder="Например: «кинетическая энергия», «площадь круга», «десятичная система»" autocomplete="off" spellcheck="false" aria-label="Поиск формулы">
       <span class="ai-chip off" id="ai-chip" aria-live="polite"><span class="dot"></span><span id="ai-chip-text">Быстрый поиск</span></span>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Переключить светлую тему" title="Светлая тема">○</button>
     </div>
     <p class="ai-sub" id="ai-sub">Быстрый текстовый поиск работает мгновенно. Локальная нейросеть гружается в фоне (≈40 МБ) и потом ранжирует формулы по смыслу.</p>
   </header>
@@ -260,6 +359,14 @@ footer .db-list span{border:1px solid var(--line); border-radius:6px; padding:.2
     <div class="category-row" id="category-row" aria-label="Фильтр по темам"></div>
     <div class="grid" id="grid"></div>
     <div id="empty-state"></div>
+    <div class="empty-chips" id="empty-chips" hidden>
+      <span class="ec-hint">Попробуйте по-другому:</span>
+      <button class="ec-chip" type="button">«кинетическая энергия»</button>
+      <button class="ec-chip" type="button">«площадь круга»</button>
+      <button class="ec-chip" type="button">«логарифм»</button>
+      <button class="ec-chip" type="button">«сумма углов»</button>
+      <button class="ec-chip" type="button">«10 байт»</button>
+    </div>
   </main>
 
   <div class="modal-backdrop" id="modal-backdrop" hidden>
@@ -270,8 +377,15 @@ footer .db-list span{border:1px solid var(--line); border-radius:6px; padding:.2
       <h2 id="m-name">—</h2>
       <div class="modal-formula" id="m-formula">—</div>
       <p class="desc" id="m-desc">—</p>
+      <div class="modal-example" id="m-example" hidden><span class="ex-label">Пример</span><span class="ex-text" id="m-example-text">—</span></div>
       <div class="modal-tags" id="m-tags"></div>
-      <div class="src"><span id="m-subject">—</span><code id="m-file">—</code></div>
+      <div class="src"><span id="m-subject">—</span>
+        <span class="src-actions">
+          <button class="btn-link" id="m-copy-link" type="button" title="Скопировать ссылку">↗ Ссылка</button>
+          <button class="btn-copy" id="m-copy-formula" type="button" title="Скопировать формулу">⧉ Формула</button>
+        </span>
+        <code id="m-file">—</code>
+      </div>
     </div>
   </div>
 
@@ -285,15 +399,20 @@ footer .db-list span{border:1px solid var(--line); border-radius:6px; padding:.2
   <script src="algebra.js"></script>
   <script src="geometry.js"></script>
   <script src="informatics.js"></script>
+  <script src="trigonometry.js"></script>
+  <script src="constants.js"></script>
+  <script src="formulas-tex.js"></script>
 
 <script>
 (function(){
 'use strict';
 var SUBJECTS = {
-  physics:    {label:'Физика',     file:'physics.js'},
-  algebra:    {label:'Алгебра',    file:'algebra.js'},
-  geometry:   {label:'Геометрия',  file:'geometry.js'},
-  informatics:{label:'Информатика',file:'informatics.js'}
+  physics:     {label:'Физика',     file:'physics.js',     gen:'физики'},
+  algebra:     {label:'Алгебра',    file:'algebra.js',     gen:'алгебры'},
+  geometry:    {label:'Геометрия',  file:'geometry.js',    gen:'геометрии'},
+  informatics: {label:'Информатика',file:'informatics.js', gen:'информатики'},
+  trigonometry:{label:'Тригонометрия', file:'trigonometry.js', gen:'тригонометрии'},
+  constants:   {label:'Константы',  file:'constants.js',   gen:'констант'}
 };
 
 var DB = window.DB || {};
@@ -309,6 +428,16 @@ Object.keys(SUBJECTS).forEach(function(key, si){
 
 function norm(s){ return (s||'').toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}\s.+%²³½√\-\+]/gu,' ').replace(/\s+/g,' ').trim(); }
 function stripHtml(s){ var d = document.createElement('div'); d.innerHTML = s; return d.textContent || ''; }
+function renderFormula(e){
+  var tex = (window.TEX && window.TEX.map && e && window.TEX.map[e.id]) || null;
+  if (tex && window.katex){
+    try {
+      var out = katex.renderToString(tex, {throwOnError:false});
+      if (out) return out;
+    } catch (err) { /* fall through to plain */ }
+  }
+  return e ? e.formula : '';
+}
 function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 var state = {
@@ -333,11 +462,12 @@ var els = {
 
 /* ── Stats ── */
 function renderStats(){
-  document.getElementById('stat-total').textContent = ENTRIES.length;
-  document.getElementById('stat-physics').textContent = (DB.physics||[]).length;
-  document.getElementById('stat-algebra').textContent = (DB.algebra||[]).length;
-  document.getElementById('stat-geometry').textContent = (DB.geometry||[]).length;
-  document.getElementById('stat-informatics').textContent = (DB.informatics||[]).length;
+  var html = '<span class="stat"><b>' + ENTRIES.length + '</b>формул</span>';
+  Object.keys(SUBJECTS).forEach(function(k){
+    var n = (DB[k] || []).length;
+    html += '<span class="stat"><b>' + n + '</b>' + SUBJECTS[k].gen + '</span>';
+  });
+  document.getElementById('stats').innerHTML = html;
 }
 
 /* ── Pills ── */
@@ -558,10 +688,14 @@ function render(){
   paintGrid(scored, q);
   updateCrumb(scored.length, q);
 
-  // empty state
-  els.empty.innerHTML = '';
+  // empty state + chips
+  var chips = document.getElementById('empty-chips');
   if (!scored.length){
-    els.empty.innerHTML = '<div class="empty"><b>Ничего не нашлось</b>Попробуйте по-другому: назовите формулу проще или короче.<br><span style="font-size:.85rem; opacity:.85">Примеры: «кинетическая энергия», «площадь круга», «логарифм степени», «байт».</span></div>';
+    els.empty.innerHTML = '<div class="empty"><b>Ничего не нашлось</b>Попробуйте по-другому: назовите формулу проще или попросите нейросеть (нажмите Enter).</div>';
+    if (chips) chips.hidden = false;
+  } else {
+    els.empty.innerHTML = '';
+    if (chips) chips.hidden = true;
   }
 }
 
@@ -582,7 +716,7 @@ function paintGrid(scored, q){
       + '<button class="fav-btn ' + (fav ? 'on' : '') + '" aria-label="В избранное" title="В избранное" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>'
       + '<div class="card-top"><span class="chip">' + escapeHtml(SUBJECTS[e.subject].label) + '</span><span class="cat">' + escapeHtml(e.cat) + '</span></div>'
       + '<div class="f-name">' + escapeHtml(e.name) + '</div>'
-      + '<div class="f-formula">' + e.formula + '</div>'
+      + '<div class="f-formula"' + (window.katex && window.TEX && window.TEX.map && window.TEX.map[e.id] ? ' data-katex="1"' : '') + '>' + renderFormula(e) + '</div>'
       + '<div class="tags">' + (e.tags||[]).slice(0, 4).map(function(t){ return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>'
       + '</div>';
   });
@@ -610,15 +744,24 @@ function toggleFav(id){
 /* ── Modal ── */
 var backdrop = document.getElementById('modal-backdrop');
 var lastFocus = null;
+var modalEntry = null;
 function openModal(id){
   var e = ENTRIES.find(function(x){ return x.id === id; });
   if (!e) return;
+  modalEntry = e;
   document.getElementById('m-chip').textContent = SUBJECTS[e.subject].label;
   document.getElementById('m-chip').setAttribute('data-subject', e.subject);
   document.getElementById('m-cat').textContent = e.cat;
   document.getElementById('m-name').textContent = e.name;
-  document.getElementById('m-formula').innerHTML = e.formula;
+  document.getElementById('m-formula').innerHTML = renderFormula(e);
   document.getElementById('m-desc').textContent = e.desc || '';
+  var exBlock = document.getElementById('m-example');
+  if (e.ex){
+    document.getElementById('m-example-text').textContent = e.ex;
+    exBlock.hidden = false;
+  } else {
+    exBlock.hidden = true;
+  }
   document.getElementById('m-tags').innerHTML = (e.tags||[]).map(function(t){ return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('');
   document.getElementById('m-subject').textContent = SUBJECTS[e.subject].label + ' · ' + e.cat;
   document.getElementById('m-file').textContent = e.fileName;
@@ -627,12 +770,15 @@ function openModal(id){
   backdrop.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   document.getElementById('modal-close').focus();
+  try { history.replaceState(null, '', '#' + e.id); } catch (err) {}
 }
 function closeModal(){
   if (backdrop.hidden) return;
   backdrop.hidden = true;
   backdrop.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  modalEntry = null;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
   if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
 }
 document.getElementById('modal-close').addEventListener('click', closeModal);
@@ -641,6 +787,72 @@ document.addEventListener('keydown', function(ev){
   if (ev.key === 'Escape') closeModal();
   if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k'){ ev.preventDefault(); els.search.focus(); }
 });
+
+/* ── Toast + clipboard ── */
+var toastTimer = null;
+function showToast(text){
+  var t = document.getElementById('toast');
+  if (!t){
+    t = document.createElement('div');
+    t.className = 'toast';
+    t.id = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1600);
+}
+function copyText(text, label){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ showToast(label); }, function(){ showToast('Не удалось скопировать'); });
+  } else { showToast('Поддержка копирования недоступна'); }
+}
+
+/* ── Modal action buttons ── */
+document.getElementById('m-copy-formula').addEventListener('click', function(){
+  if (!modalEntry) return;
+  copyText(modalEntry.formula, 'Формула скопирована');
+});
+document.getElementById('m-copy-link').addEventListener('click', function(){
+  if (!modalEntry) return;
+  var url = location.origin + location.pathname + '#' + modalEntry.id;
+  copyText(url, 'Ссылка скопирована');
+});
+
+/* ── Theme toggle ── */
+var themeBtn = document.getElementById('theme-btn');
+function applyTheme(isLight){
+  document.body.classList.toggle('light', isLight);
+  try { localStorage.setItem('privet-mir-theme', isLight ? 'light' : 'dark'); } catch (err) {}
+  themeBtn.textContent = isLight ? '◐' : '○';
+  themeBtn.setAttribute('aria-label', isLight ? 'Переключить тёмную тему' : 'Переключить светлую тему');
+  themeBtn.title = isLight ? 'Тёмная тема' : 'Светлая тема';
+}
+themeBtn.addEventListener('click', function(){
+  applyTheme(!document.body.classList.contains('light'));
+});
+
+/* ── Empty-state chips ── */
+document.querySelectorAll('.ec-chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    var q = chip.textContent.replace(/[«»]/g, '').trim();
+    els.search.value = q;
+    state.query = q;
+    if (!backdrop.hidden) closeModal();
+    render();
+    els.search.focus();
+  });
+});
+
+/* ── Deep link: #<id> opens the formula modal on load ── */
+function applyDeepLink(){
+  var hash = (location.hash || '').replace(/^#/, '');
+  if (!hash) return;
+  var e = ENTRIES.find(function(x){ return x.id === hash; });
+  if (e) { if (backdrop.hidden) openModal(e.id); }
+}
+window.addEventListener('hashchange', function(){ var hash = (location.hash || '').replace(/^#/, ''); closeModal(); if (hash) applyDeepLink(); });
 
 /* ── Search wiring ── */
 var searchTimer = null;
@@ -664,9 +876,14 @@ els.reset.addEventListener('click', function(){
 document.getElementById('db-list').innerHTML = Object.keys(SUBJECTS).map(function(k){ return '<span>' + SUBJECTS[k].file + '</span>'; }).join(' ');
 
 /* ── Init ── */
+try {
+  var savedTheme = localStorage.getItem('privet-mir-theme');
+  applyTheme(savedTheme === 'light');
+} catch (err) { applyTheme(false); }
 renderStats();
 renderPills();
 render();
+applyDeepLink();
 window.addEventListener('load', function(){ setTimeout(function(){ startNeural(); }, 1200); });
 })();
 </script>
