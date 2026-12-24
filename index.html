@@ -24,12 +24,18 @@ body{
   -webkit-font-smoothing:antialiased; min-height:100vh;
 }
 body::before{
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  content:""; position:fixed; inset:-20%; z-index:-1; pointer-events:none;
   background:
-    radial-gradient(900px 600px at 12% -8%, rgba(56,189,248,.12), transparent 60%),
-    radial-gradient(800px 520px at 88% 4%, rgba(183,159,255,.13), transparent 62%),
-    radial-gradient(700px 700px at 50% 110%, rgba(240,180,90,.10), transparent 60%);
+    radial-gradient(900px 600px at 12% -8%, rgba(56,189,248,.14), transparent 60%),
+    radial-gradient(800px 520px at 88% 4%, rgba(183,159,255,.15), transparent 62%),
+    radial-gradient(700px 700px at 50% 110%, rgba(240,180,90,.12), transparent 60%);
+  animation:aurora 22s ease-in-out infinite alternate;
 }
+@keyframes aurora{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0deg);}
+  100%{transform:translate3d(-4%,2%,0) scale(1.08) rotate(-1deg);}
+}
+@media (prefers-reduced-motion: reduce){ body::before{ animation:none; } }
 .noise{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
   background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
   background-size:26px 26px;}
@@ -48,7 +54,12 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var
   margin:14px 0 0; font-family:var(--serif); font-weight:700;
   font-size:clamp(2.5rem, 7.5vw, 4.6rem); line-height:1.05; letter-spacing:.01em;
 }
-.hero h1 .accent{color:var(--gold); font-style:italic;}
+.hero h1 .accent{
+  font-style:italic;
+  background:linear-gradient(100deg, #f0b45a 5%, #fb7185 45%, #b79fff 90%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
 .hero p.lede{max-width:620px; margin:18px auto 0; color:var(--muted); font-size:1.05rem;}
 .stats{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:24px;}
 .stat{
@@ -56,7 +67,9 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var
   padding:.45rem 1.05rem; font-size:.84rem; color:#cfc9b8;
   font-variant-numeric:tabular-nums;
 }
-.stat b{color:var(--ink); font-family:var(--serif); font-size:1rem; margin-right:.35em;}
+.stat b{color:var(--ink); font-family:var(--serif); font-size:1.05rem; margin-right:.35em;}
+.stat{transition:border-color .15s, transform .15s;}
+.stat:hover{border-color:rgba(240,180,90,.35); transform:translateY(-1px);}
 
 .search-box{
   max-width:640px; margin:30px auto 0; display:flex; align-items:center; gap:.7rem;
@@ -131,11 +144,15 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var
   background:linear-gradient(180deg, var(--card), rgba(255,255,255,.02));
   padding:16px 17px 14px; transition:transform .18s cubic-bezier(.2,.7,.3,1.3), border-color .18s, background .18s, box-shadow .18s;
   overflow:hidden; display:flex; flex-direction:column; gap:.5rem; min-height:118px;
+  animation:cardIn .4s cubic-bezier(.2,.7,.3,1.1) both;
+  animation-delay:var(--d, 0ms);
 }
+@keyframes cardIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){ .card{animation:none;} }
 .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--card-accent, var(--gold)); opacity:.9;}
 .card:hover, .card:focus-visible{
-  transform:translateY(-3px); background:var(--card-h); border-color:rgba(255,255,255,.16);
-  box-shadow:0 18px 44px rgba(0,0,0,.42);
+  transform:translateY(-4px); background:var(--card-h); border-color:rgba(255,255,255,.18);
+  box-shadow:0 18px 44px rgba(0,0,0,.45), 0 0 0 1px rgba(240,180,90,.18), 0 0 32px -6px rgba(240,180,90,.18);
 }
 [data-subject="physics"]{--card-accent:var(--physics);}
 [data-subject="algebra"]{--card-accent:var(--algebra);}
@@ -167,6 +184,7 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var
 .fav-btn.on svg{fill:currentColor;}
 
 .empty{grid-column:1/-1; text-align:center; padding:60px 22px; color:var(--muted); border:1px dashed var(--line); border-radius:var(--radius);}
+.grid-more{grid-column:1/-1; text-align:center; color:var(--muted); font-size:.85rem; padding:10px 0 0;}
 .empty b{display:block; font-family:var(--serif); color:var(--ink); font-size:1.25rem; margin-bottom:.4rem;}
 .empty code{background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:6px; padding:.1em .4em; font-family:ui-monospace, Menlo, monospace; font-size:.85em;}
 
@@ -217,6 +235,97 @@ footer .db-list span{border:1px solid var(--line); border-radius:6px; padding:.2
   .f-formula{font-size:1.12rem}
   .modal{padding:22px 18px}
 }
+/* ── Quiz + notes ── */
+.quiz-open{
+  display:inline-flex; align-items:center; gap:.5rem; margin:14px auto 0;
+  border:1px solid rgba(240,180,90,.4); background:rgba(240,180,90,.1); color:var(--gold);
+  padding:.5rem 1.15rem; border-radius:999px; font-size:.88rem; font-weight:700;
+  transition:.15s; cursor:pointer;
+}
+.quiz-open:hover{background:rgba(240,180,90,.18); transform:translateY(-1px);}
+.quiz-backdrop{
+  position:fixed; inset:0; z-index:70; background:rgba(4,6,12,.74); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center; padding:18px;
+  animation:fadeIn .18s ease;
+}
+.quiz-backdrop[hidden]{display:none;}
+.quiz-modal{
+  width:min(620px, 100%); max-height:90vh; overflow:auto; background:var(--bg2);
+  border:1px solid var(--line); border-radius:22px; padding:22px 24px 20px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5); animation:pop .22s cubic-bezier(.2,.9,.3,1.2);
+}
+.quiz-head{display:flex; align-items:center; gap:.7rem; margin-bottom:.7rem;}
+.quiz-title{font-family:var(--serif); font-weight:700; font-size:1.25rem; color:var(--ink);}
+.quiz-score{margin-left:auto; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums;}
+.quiz-close{width:34px; height:34px; border-radius:10px; border:1px solid var(--line);
+  background:rgba(255,255,255,.04); color:var(--muted); font-size:1.15rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;}
+.quiz-close:hover{color:var(--ink); background:rgba(255,255,255,.09);}
+.quiz-progress{height:6px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden; margin-bottom:1.1rem;}
+.quiz-progress-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--gold), #fb7185);
+  border-radius:3px; transition:width .35s ease;}
+.quiz-question{font-family:var(--serif); font-size:1.45rem; line-height:1.45; color:var(--ink); margin:.2rem 0 .5rem;}
+.quiz-hint{color:var(--muted); font-size:.85rem; margin-bottom:1.1rem; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap;}
+.quiz-hint .q-chip{font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:.18rem .5rem;}
+.quiz-choices{display:grid; grid-template-columns:1fr 1fr; gap:.6rem;}
+.quiz-choice{
+  text-align:left; border:1px solid var(--line); background:rgba(255,255,255,.04);
+  border-radius:14px; padding:.75rem .9rem; font-size:.98rem; color:var(--ink); line-height:1.45;
+  transition:.15s; cursor:pointer;
+}
+.quiz-choice:hover{border-color:rgba(240,180,90,.4); background:rgba(255,255,255,.07); transform:translateY(-1px);}
+.quiz-choice.right{border-color:rgba(52,211,153,.6); background:rgba(52,211,153,.12); color:#9ee8c1;}
+.quiz-choice.wrong{border-color:rgba(251,113,133,.6); background:rgba(251,113,133,.12); color:#fda4b8;}
+.quiz-choice .q-katex{font-family:var(--serif); font-size:1.15rem; display:block;}
+.quiz-feedback{margin-top:.9rem; font-size:.95rem; min-height:1.4em; color:#9ee8c1;}
+.quiz-feedback.bad{color:#fda4b8;}
+.quiz-feedback[hidden]{display:none;}
+.quiz-foot{display:flex; align-items:center; gap:.6rem; margin-top:1rem;}
+.quiz-mode{flex:1; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--muted);
+  border-radius:999px; padding:.45rem .9rem; font-size:.82rem; cursor:pointer; transition:.15s;}
+.quiz-mode:hover{color:var(--ink); border-color:rgba(255,255,255,.2);}
+.quiz-next{border:1px solid rgba(240,180,90,.45); background:rgba(240,180,90,.12); color:var(--gold);
+  border-radius:999px; padding:.5rem 1.2rem; font-weight:700; font-size:.88rem; cursor:pointer; transition:.15s;}
+.quiz-next:hover{background:rgba(240,180,90,.22); transform:translateY(-1px);}
+.quiz-next[hidden]{display:none;}
+/* notes */
+.modal-note{margin-top:.9rem; border-top:1px solid var(--line); padding-top:.9rem;}
+.modal-note label{display:block; font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:.4rem;}
+.modal-note textarea{
+  width:100%; resize:vertical; min-height:54px; background:rgba(0,0,0,.25); border:1px solid var(--line);
+  border-radius:10px; padding:.55rem .65rem; color:var(--ink); font:inherit; font-size:.9rem; line-height:1.5; outline:none;
+  transition:border-color .15s;
+}
+.modal-note textarea:focus{border-color:rgba(240,180,90,.5);}
+.modal-note textarea::placeholder{color:#6d6473;}
+.card .note-dot{position:absolute; top:12px; left:12px; width:9px; height:9px; border-radius:50%;
+  background:var(--gold); box-shadow:0 0 8px rgba(240,180,90,.7);}
+.note-dot[hidden]{display:none;}
+/* light theme for quiz/notes */
+body.light .quiz-open{background:rgba(180,83,10,.12); border-color:rgba(180,83,10,.4); color:#b4530a;}
+body.light .quiz-open:hover{background:rgba(180,83,10,.2);}
+body.light .quiz-modal{background:#ffffff; color:#1a130a;}
+body.light .quiz-title{color:#1a130a;}
+body.light .quiz-close{border-color:var(--line); background:rgba(0,0,0,.04); color:#5c5344;}
+body.light .quiz-progress{background:rgba(0,0,0,.08);}
+body.light .quiz-question{color:#1a130a;}
+body.light .quiz-hint{color:#6d6473;}
+body.light .quiz-hint .q-chip{color:#6d6473; border-color:var(--line);}
+body.light .quiz-choice{background:rgba(0,0,0,.03); border-color:var(--line); color:#1a130a;}
+body.light .quiz-choice:hover{background:rgba(0,0,0,.06); border-color:rgba(180,83,10,.45);}
+body.light .quiz-choice.right{background:rgba(21,128,61,.12); border-color:rgba(21,128,61,.5); color:#14532d;}
+body.light .quiz-choice.wrong{background:rgba(185,28,28,.1); border-color:rgba(185,28,28,.5); color:#7f1d1d;}
+body.light .quiz-feedback{color:#14532d;}
+body.light .quiz-feedback.bad{color:#7f1d1d;}
+body.light .quiz-mode{background:rgba(0,0,0,.04); color:#5c5344; border-color:var(--line);}
+body.light .quiz-mode:hover{color:#1a130a;}
+body.light .quiz-next{background:rgba(180,83,10,.12); border-color:rgba(180,83,10,.45); color:#b4530a;}
+body.light .quiz-next:hover{background:rgba(180,83,10,.22);}
+body.light .modal-note textarea{background:#fff; border-color:var(--line); color:#1a130a;}
+body.light .modal-note textarea::placeholder{color:#8a8580;}
+body.light .modal-note label{color:#6d6473;}
+body.light .card .note-dot{background:#b4530a;}
 /* ── Light theme ── */
 body.light{
   --bg:#f6f3ec; --bg2:#ffffff;
@@ -338,6 +447,7 @@ body.light .theme-btn{color:#1a130a;}
       <span class="ai-chip off" id="ai-chip" aria-live="polite"><span class="dot"></span><span id="ai-chip-text">Быстрый поиск</span></span>
       <button class="theme-btn" id="theme-btn" type="button" aria-label="Переключить светлую тему" title="Светлая тема">○</button>
     </div>
+    <button class="quiz-open" id="quiz-open" type="button">◈ Режим теста — проверь знание формул</button>
     <p class="ai-sub" id="ai-sub">Быстрый текстовый поиск работает мгновенно. Локальная нейросеть гружается в фоне (≈40 МБ) и потом ранжирует формулы по смыслу.</p>
   </header>
 
@@ -379,12 +489,35 @@ body.light .theme-btn{color:#1a130a;}
       <p class="desc" id="m-desc">—</p>
       <div class="modal-example" id="m-example" hidden><span class="ex-label">Пример</span><span class="ex-text" id="m-example-text">—</span></div>
       <div class="modal-tags" id="m-tags"></div>
+      <div class="modal-note" id="m-note-wrap">
+        <label for="m-note">Моя заметка</label>
+        <textarea id="m-note" rows="2" maxlength="500" placeholder="Запишите свою пометку…"></textarea>
+      </div>
       <div class="src"><span id="m-subject">—</span>
         <span class="src-actions">
           <button class="btn-link" id="m-copy-link" type="button" title="Скопировать ссылку">↗ Ссылка</button>
           <button class="btn-copy" id="m-copy-formula" type="button" title="Скопировать формулу">⧉ Формула</button>
         </span>
         <code id="m-file">—</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-backdrop" id="quiz-backdrop" hidden aria-hidden="true">
+    <div class="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+      <div class="quiz-head">
+        <span class="quiz-title" id="quiz-title">◈ Тест</span>
+        <span class="quiz-score" id="quiz-score">0 / 0</span>
+        <button class="quiz-close" id="quiz-close" type="button" aria-label="Закрыть тест">×</button>
+      </div>
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+      <div class="quiz-question" id="quiz-question">—</div>
+      <div class="quiz-hint" id="quiz-hint">—</div>
+      <div class="quiz-choices" id="quiz-choices"></div>
+      <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+      <div class="quiz-foot">
+        <button class="quiz-mode" id="quiz-mode" type="button">Режим: назови формулу</button>
+        <button class="quiz-next" id="quiz-next" type="button" hidden>Далее →</button>
       </div>
     </div>
   </div>
@@ -593,27 +726,42 @@ function startNeural(){
       neural.model = extractor;
       var doneIdx = 0;
       var total = ENTRIES.length;
-      function embedOne(e){
-        var text = 'passage: ' + e.subjectLabel + ' ' + e.cat + ' ' + e.name + ' ' + stripHtml(e.formula) + ' ' + (e.tags||[]).join(' ');
-        return extractor(text, {pooling:'mean', normalize:true}).then(function(out){
-          neural.vectors[e.idx] = Array.prototype.slice.call(out.data);
+      var BATCH = 16;
+      var index = 0;
+      function embedBatch(slice){
+        var texts = slice.map(function(e){
+          return 'passage: ' + e.subjectLabel + ' ' + e.cat + ' ' + e.name + ' ' + stripHtml(e.formula) + ' ' + (e.tags||[]).join(' ');
+        });
+        return extractor(texts, {pooling:'mean', normalize:true}).then(function(out){
+          var data = out.data;
+          var dim = out.dims ? out.dims[out.dims.length - 1] : Math.round(data.length / slice.length);
+          for (var i = 0; i < slice.length; i++){
+            neural.vectors[slice[i].idx] = Array.prototype.slice.call(data, i * dim, (i + 1) * dim);
+          }
         });
       }
-      var index = 0;
-      function next(){
+      function nextBatch(){
         if (runId !== neuralRunId) return Promise.resolve();
         if (index >= total) return Promise.resolve();
-        var e = ENTRIES[index++];
-        return embedOne(e).then(function(){
-          doneIdx++;
+        var slice = ENTRIES.slice(index, index + BATCH);
+        index += slice.length;
+        return embedBatch(slice).catch(function(){
+          // fallback: one by one, tolerate failures
+          return slice.reduce(function(p, e){
+            return p.then(function(){
+              var text = 'passage: ' + e.subjectLabel + ' ' + e.cat + ' ' + e.name + ' ' + stripHtml(e.formula) + ' ' + (e.tags||[]).join(' ');
+              return extractor(text, {pooling:'mean', normalize:true}).then(function(out){
+                neural.vectors[e.idx] = Array.prototype.slice.call(out.data);
+              }).catch(function(){});
+            });
+          }, Promise.resolve());
+        }).then(function(){
+          doneIdx += slice.length;
           setChip('loading', 'Нейросеть… ' + Math.round(doneIdx / total * 100) + '%');
-          return next();
-        }).catch(function(){
-          index++;  // continue past a failed embedding
-          return next();
+          return nextBatch();
         });
       }
-      return next().then(function(){
+      return nextBatch().then(function(){
         if (runId !== neuralRunId) return;
         neural.ready = true;
         setChip('ready', 'Нейросеть готова');
@@ -628,6 +776,18 @@ function startNeural(){
   });
 }
 
+var queryCache = {};
+function embedQuery(q){
+  var key = norm(q);
+  if (!queryCache[key]){
+    var p = neural.model('query: ' + q, {pooling:'mean', normalize:true}).then(function(out){
+      return Array.prototype.slice.call(out.data);
+    });
+    queryCache[key] = p;
+    p.catch(function(){ delete queryCache[key]; });
+  }
+  return queryCache[key];
+}
 function cosineSimilarity(a, b){
   var dot = 0, na = 0, nb = 0;
   for (var i = 0; i < a.length; i++){ dot += a[i]*b[i]; na += a[i]*a[i]; nb += b[i]*b[i]; }
@@ -670,9 +830,8 @@ function render(){
   var seq = ++renderSeq;
   if (q && neural.ready){
     var qNow = q;
-    neural.model('query: ' + qNow, {pooling:'mean', normalize:true}).then(function(out){
+    embedQuery(qNow).then(function(qVec){
       if (seq !== renderSeq || state.query.trim() !== qNow) return;
-      var qVec = Array.prototype.slice.call(out.data);
       var heMax = 1;
       scored.forEach(function(x){ heMax = Math.max(heMax, x.he); });
       scored.forEach(function(x){
@@ -707,12 +866,17 @@ function updateCrumb(total, q){
   els.reset.hidden = !q && state.category === 'all' && state.subject === 'all';
 }
 
+var MAX_SHOW = 48;
 function paintGrid(scored, q){
+  var shown = q ? scored.slice(0, MAX_SHOW) : scored;
+  var hidden = q ? scored.length - shown.length : 0;
   var html = '';
-  scored.forEach(function(x){
+  shown.forEach(function(x, i){
     var e = x.e;
     var fav = state.fav.has(e.id);
-    html += '<div class="card" role="button" tabindex="0" data-id="' + escapeHtml(e.id) + '" data-subject="' + e.subject + '" aria-label="' + escapeHtml(e.name) + '">'
+    var hasNote = !!noteText(e.id);
+    html += '<div class="card" role="button" tabindex="0" data-id="' + escapeHtml(e.id) + '" data-subject="' + e.subject + '" aria-label="' + escapeHtml(e.name) + '" style="--d:' + Math.min(i * 18, 450) + 'ms">'
+      + '<span class="note-dot" hidden></span>'
       + '<button class="fav-btn ' + (fav ? 'on' : '') + '" aria-label="В избранное" title="В избранное" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>'
       + '<div class="card-top"><span class="chip">' + escapeHtml(SUBJECTS[e.subject].label) + '</span><span class="cat">' + escapeHtml(e.cat) + '</span></div>'
       + '<div class="f-name">' + escapeHtml(e.name) + '</div>'
@@ -720,7 +884,11 @@ function paintGrid(scored, q){
       + '<div class="tags">' + (e.tags||[]).slice(0, 4).map(function(t){ return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>'
       + '</div>';
   });
+  if (hidden > 0){
+    html += '<div class="grid-more">Показано ' + shown.length + ' из ' + scored.length + ' — сузьте поиск, чтобы увидеть больше</div>';
+  }
   els.grid.innerHTML = html;
+  refreshNoteDots();
   Array.prototype.forEach.call(els.grid.querySelectorAll('.card'), function(card){
     card.addEventListener('click', function(){ openModal(card.dataset.id); });
     card.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); openModal(card.dataset.id); } });
@@ -765,6 +933,7 @@ function openModal(id){
   document.getElementById('m-tags').innerHTML = (e.tags||[]).map(function(t){ return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('');
   document.getElementById('m-subject').textContent = SUBJECTS[e.subject].label + ' · ' + e.cat;
   document.getElementById('m-file').textContent = e.fileName;
+  noteInput(id);
   lastFocus = document.activeElement;
   backdrop.hidden = false;
   backdrop.setAttribute('aria-hidden', 'false');
@@ -874,6 +1043,146 @@ els.reset.addEventListener('click', function(){
 
 /* ── Footer DB list ── */
 document.getElementById('db-list').innerHTML = Object.keys(SUBJECTS).map(function(k){ return '<span>' + SUBJECTS[k].file + '</span>'; }).join(' ');
+
+/* ── Quiz ── */
+var quiz = {
+  mode: 'formula',       // 'formula' — «Какая формула?» | 'name' — «Что это за формула?»
+  score: 0, total: 0, streak: 0, best: 0,
+  question: null, answered: false
+};
+try { quiz.best = parseInt(localStorage.getItem('privet-mir-quiz-best') || '0', 10) || 0; } catch (err) {}
+function quizUpdate(){
+  document.getElementById('quiz-score').textContent = quiz.score + ' / ' + quiz.total +
+    (quiz.streak > 1 ? '  ·  серия ' + quiz.streak : '');
+  var pct = quiz.total ? Math.round(quiz.score / quiz.total * 100) : 0;
+  document.getElementById('quiz-progress-fill').style.width = pct + '%';
+}
+function quizNew(){
+  var e = ENTRIES[Math.floor(Math.random() * ENTRIES.length)];
+  var choices;
+  var sameSubject = ENTRIES.filter(function(x){ return x.subject === e.subject && x.id !== e.id; });
+  var other = ENTRIES.filter(function(x){ return x.subject !== e.subject; });
+  var pick = [];
+  var pool = sameSubject.concat(other).sort(function(){ return Math.random() - 0.5; });
+  for (var i = 0; i < 3 && i < pool.length; i++){ pick.push(pool[i]); }
+  choices = [e].concat(pick).sort(function(){ return Math.random() - 0.5; });
+  quiz.question = { e: e, choices: choices };
+  quiz.answered = false;
+  if (quiz.mode === 'formula') {
+    document.getElementById('quiz-question').innerHTML = escapeHtml(e.name);
+    document.getElementById('quiz-hint').innerHTML = '<span class="q-chip">' + escapeHtml(e.subjectLabel) + '</span><span>Какая формула соответствует этому названию?</span>';
+  } else {
+    document.getElementById('quiz-question').innerHTML = '<span class="q-katex">' + renderFormula(e) + '</span>';
+    document.getElementById('quiz-hint').innerHTML = '<span class="q-chip">' + escapeHtml(e.subjectLabel) + '</span><span>Что за формула?</span>';
+  }
+  var box = document.getElementById('quiz-choices');
+  box.innerHTML = '';
+  choices.forEach(function(c){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quiz-choice';
+    var isCorrect = c.id === e.id;
+    btn.dataset.correct = isCorrect ? '1' : '0';
+    btn.dataset.name = c.name;
+    if (quiz.mode === 'formula') {
+      btn.innerHTML = '<span class="q-katex">' + renderFormula(c) + '</span>';
+    } else {
+      btn.innerHTML = '<span class="q-name">' + escapeHtml(c.name) + '</span>';
+    }
+    btn.addEventListener('click', function(){ quizGrade(btn, e); });
+    box.appendChild(btn);
+  });
+  document.getElementById('quiz-feedback').hidden = true;
+  document.getElementById('quiz-next').hidden = true;
+  var modeBtn = document.getElementById('quiz-mode');
+  modeBtn.textContent = quiz.mode === 'formula' ? 'Режим: назови формулу →' : 'Режим: дай формулу →';
+  quizUpdate();
+}
+function quizGrade(btn, e){
+  if (quiz.answered) return;
+  quiz.answered = true;
+  var correct = btn.dataset.correct === '1';
+  var all = document.querySelectorAll('#quiz-choices .quiz-choice');
+  all.forEach(function(b){
+    b.disabled = true;
+    if (b.dataset.correct === '1') b.classList.add('right');
+  });
+  if (!correct) btn.classList.add('wrong');
+  quiz.total++;
+  if (correct) { quiz.score++; quiz.streak++; } else { quiz.streak = 0; }
+  if (quiz.streak > 1 && quiz.streak > quiz.best){
+    quiz.best = quiz.streak;
+    try { localStorage.setItem('privet-mir-quiz-best', String(quiz.best)); } catch (err) {}
+  }
+  var fb = document.getElementById('quiz-feedback');
+  fb.hidden = false;
+  fb.classList.toggle('bad', !correct);
+  fb.textContent = correct
+    ? '✓ Верно! ' + (quiz.streak === 2 ? 'Держишься на второй!' : 'Серия: ' + quiz.streak + '.')
+    : '✗ Неверно. Правильный ответ: ' + e.name + '.';
+  document.getElementById('quiz-next').hidden = false;
+  quizUpdate();
+}
+function quizToggleMode(){
+  quiz.mode = quiz.mode === 'formula' ? 'name' : 'formula';
+  quizNew();
+}
+function quizOpen(){
+  document.getElementById('quiz-backdrop').hidden = false;
+  document.getElementById('quiz-backdrop').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  quizNew();
+}
+function quizClose(){
+  document.getElementById('quiz-backdrop').hidden = true;
+  document.getElementById('quiz-backdrop').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  try { document.getElementById('quiz-backdrop').querySelector('.quiz-close').focus(); } catch (err) {}
+}
+document.getElementById('quiz-open').addEventListener('click', quizOpen);
+document.getElementById('quiz-close').addEventListener('click', quizClose);
+document.getElementById('quiz-mode').addEventListener('click', quizToggleMode);
+document.getElementById('quiz-next').addEventListener('click', function(){ quizNew(); });
+document.getElementById('quiz-backdrop').addEventListener('click', function(ev){ if (ev.target === this) quizClose(); });
+document.addEventListener('keydown', function(ev){
+  if (ev.key === 'Escape'){
+    var qz = document.getElementById('quiz-backdrop');
+    if (!qz.hidden) quizClose();
+  }
+});
+
+/* ── Personal notes ── */
+var notes = (function(){
+  try { return JSON.parse(localStorage.getItem('privet-mir-notes') || '{}'); } catch (err) { return {}; }
+})();
+function saveNotes(){
+  try { localStorage.setItem('privet-mir-notes', JSON.stringify(notes)); } catch (err) {}
+}
+function noteText(id){ return notes[id] || ''; }
+function setNote(id, text){
+  if (text && text.trim()) notes[id] = text.trim(); else delete notes[id];
+  saveNotes();
+  refreshNoteDots();
+}
+function refreshNoteDots(){
+  Array.prototype.forEach.call(document.querySelectorAll('#grid .card'), function(card){
+    var dot = card.querySelector('.note-dot');
+    var note = noteText(card.dataset.id);
+    if (dot) dot.hidden = !note;
+  });
+}
+function noteInput(id){
+  var inp = document.getElementById('m-note');
+  inp.value = noteText(id);
+}
+(function bindNoteInput(){
+  var inp = document.getElementById('m-note');
+  if (!inp) return;
+  inp.addEventListener('input', function(){
+    if (!modalEntry) return;
+    setNote(modalEntry.id, inp.value);
+  });
+})();
 
 /* ── Init ── */
 try {
