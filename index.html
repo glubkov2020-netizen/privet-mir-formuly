@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Привет, мир! — справочник формул для 10 класса профильной физико-математики: физика, алгебра, геометрия, информатика. Одновременно с поиском формулы подсказывает нейросеть, работающая в браузере.">
 <title>Привет, мир! — Справочник формул для 10 класса</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0e1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Привет, мир! — Справочник формул для 10 класса">
+<meta property="og:description" content="289 формул по физике, алгебре, геометрии, информатике, тригонометрии, константам и анализу. Поиск по смыслу, тест, чат с локальной нейросетью.">
+<meta property="og:image" content="https://glubkov2020-netizen.github.io/privet-mir-formuly/og-image.png">
+<meta property="og:url" content="https://glubkov2020-netizen.github.io/privet-mir-formuly/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
@@ -13,7 +24,7 @@
   --card:rgba(255,255,255,.045); --card-h:rgba(255,255,255,.075);
   --ink:#ede9dc; --muted:#8d94a8; --line:rgba(255,255,255,.085);
   --gold:#f0b45a;
-  --physics:#38bdf8; --algebra:#fbbf24; --geometry:#34d399; --informatics:#b79fff; --trigonometry:#fb7185; --constants:#f0b45a;
+  --physics:#38bdf8; --algebra:#fbbf24; --geometry:#34d399; --informatics:#b79fff; --trigonometry:#fb7185; --constants:#f0b45a; --calculus:#2dd4bf;
   --radius:18px; --serif:Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box}
@@ -123,6 +134,7 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var
 .pill.on[data-subject="informatics"]{background:var(--informatics);}
 .pill.on[data-subject="trigonometry"]{background:var(--trigonometry);}
 .pill.on[data-subject="constants"]{background:var(--constants);}
+.pill.on[data-subject="calculus"]{background:var(--calculus);}
 
 .main{max-width:1240px; margin:0 auto; padding:26px 22px 90px;}
 .toolbar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:16px;}
@@ -160,6 +172,7 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var
 [data-subject="informatics"]{--card-accent:var(--informatics);}
 [data-subject="trigonometry"]{--card-accent:var(--trigonometry);}
 [data-subject="constants"]{--card-accent:var(--constants);}
+[data-subject="calculus"]{--card-accent:var(--calculus);}
 .card-top{display:flex; align-items:center; gap:.5rem;}
 .chip{
   flex:none; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
@@ -211,6 +224,15 @@ button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var
 .modal p.desc{color:#c9c4b4; line-height:1.65; margin:.9rem 0;}
 .modal-tags{display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.5rem;}
 .modal-tags .tag{font-size:.78rem; padding:.24rem .55rem;}
+.modal-related{margin-top:.9rem; border-top:1px solid var(--line); padding-top:.8rem;}
+.modal-related[hidden]{display:none;}
+.modal-related .rel-title{font-size:.68rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:.45rem;}
+.rel-chips{display:flex; flex-wrap:wrap; gap:.4rem;}
+.rel-chip{border:1px solid var(--line); background:rgba(255,255,255,.045); color:var(--ink);
+  border-radius:999px; padding:.3rem .72rem; font-size:.8rem; cursor:pointer; transition:.15s;}
+.rel-chip:hover{border-color:rgba(240,180,90,.45); background:rgba(240,180,90,.1); color:var(--gold);}
+body.light .rel-chip{background:rgba(0,0,0,.04); border-color:var(--line); color:#1a130a;}
+body.light .rel-chip:hover{border-color:rgba(180,83,10,.4); background:rgba(180,83,10,.1); color:#b4530a;}
 .modal-close{
   position:absolute; top:14px; right:14px; width:38px; height:38px; border-radius:11px;
   border:1px solid var(--line); background:rgba(255,255,255,.04); display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:var(--muted);
@@ -294,6 +316,30 @@ body.light .chat-open{background:rgba(109,40,217,.1); border-color:rgba(109,40,2
   border-radius:999px; padding:.5rem 1.2rem; font-weight:700; font-size:.88rem; cursor:pointer; transition:.15s;}
 .quiz-next:hover{background:rgba(240,180,90,.22); transform:translateY(-1px);}
 .quiz-next[hidden]{display:none;}
+.quiz-modal [hidden]{display:none !important;}
+.quiz-timer{font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums;}
+.quiz-topic-row{display:flex; align-items:center; gap:.5rem; margin-bottom:.7rem;}
+.quiz-topic-label{font-size:.68rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);}
+.quiz-topic{font:inherit; font-size:.84rem; color:var(--ink); background:rgba(255,255,255,.05);
+  border:1px solid var(--line); border-radius:8px; padding:.28rem .5rem; outline:none; cursor:pointer;}
+.quiz-finish{border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--muted);
+  border-radius:999px; padding:.45rem .9rem; font-size:.82rem; cursor:pointer; transition:.15s;}
+.quiz-finish:hover{color:var(--ink); border-color:rgba(255,255,255,.22);}
+.quiz-finish[hidden]{display:none;}
+.quiz-result[hidden]{display:none;}
+.qr-big{font-family:var(--serif); font-size:1.9rem; font-weight:700; color:var(--ink); line-height:1.2;}
+.qr-sub{color:var(--muted); font-size:.9rem; margin:.35rem 0 .9rem;}
+.qr-title{font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:1rem 0 .4rem;}
+.qr-list{display:flex; flex-direction:column; gap:.35rem;}
+.qr-item{border:1px solid var(--line); border-radius:10px; padding:.42rem .7rem; font-size:.86rem; background:rgba(255,255,255,.03);}
+.qr-item b{color:var(--ink);}
+.qr-item .qr-f{color:var(--gold); font-family:var(--serif);}
+.qr-actions{display:flex; gap:.5rem; margin-top:1.1rem; flex-wrap:wrap;}
+body.light .quiz-topic{background:rgba(0,0,0,.04); color:#1a130a; border-color:var(--line);}
+body.light .quiz-finish{background:rgba(0,0,0,.04); color:#5c5344; border-color:var(--line);}
+body.light .qr-big{color:#1a130a;}
+body.light .qr-item{background:rgba(0,0,0,.03); border-color:var(--line); color:#1a130a;}
+body.light .qr-item b{color:#1a130a;}
 /* notes */
 .modal-note{margin-top:.9rem; border-top:1px solid var(--line); padding-top:.9rem;}
 .modal-note label{display:block; font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:.4rem;}
@@ -497,6 +543,7 @@ body.light .theme-btn{color:#1a130a;}
       <p class="desc" id="m-desc">—</p>
       <div class="modal-example" id="m-example" hidden><span class="ex-label">Пример</span><span class="ex-text" id="m-example-text">—</span></div>
       <div class="modal-tags" id="m-tags"></div>
+      <div class="modal-related" id="m-related" hidden></div>
       <div class="modal-note" id="m-note-wrap">
         <label for="m-note">Моя заметка</label>
         <textarea id="m-note" rows="2" maxlength="500" placeholder="Запишите свою пометку…"></textarea>
@@ -515,16 +562,23 @@ body.light .theme-btn{color:#1a130a;}
     <div class="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
       <div class="quiz-head">
         <span class="quiz-title" id="quiz-title">◈ Тест</span>
+        <span class="quiz-timer" id="quiz-timer">0:00</span>
         <span class="quiz-score" id="quiz-score">0 / 0</span>
         <button class="quiz-close" id="quiz-close" type="button" aria-label="Закрыть тест">×</button>
+      </div>
+      <div class="quiz-topic-row">
+        <label class="quiz-topic-label" for="quiz-topic">Тема</label>
+        <select class="quiz-topic" id="quiz-topic" aria-label="Тема теста"></select>
       </div>
       <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
       <div class="quiz-question" id="quiz-question">—</div>
       <div class="quiz-hint" id="quiz-hint">—</div>
       <div class="quiz-choices" id="quiz-choices"></div>
       <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+      <div class="quiz-result" id="quiz-result" hidden></div>
       <div class="quiz-foot">
         <button class="quiz-mode" id="quiz-mode" type="button">Режим: назови формулу</button>
+        <button class="quiz-finish" id="quiz-finish" type="button">Завершить</button>
         <button class="quiz-next" id="quiz-next" type="button" hidden>Далее →</button>
       </div>
     </div>
@@ -542,7 +596,15 @@ body.light .theme-btn{color:#1a130a;}
   <script src="informatics.js"></script>
   <script src="trigonometry.js"></script>
   <script src="constants.js"></script>
+  <script src="calculus.js"></script>
   <script src="formulas-tex.js"></script>
+  <script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:'){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
+  </script>
 
 <script>
 (function(){
@@ -553,7 +615,8 @@ var SUBJECTS = {
   geometry:    {label:'Геометрия',  file:'geometry.js',    gen:'геометрии'},
   informatics: {label:'Информатика',file:'informatics.js', gen:'информатики'},
   trigonometry:{label:'Тригонометрия', file:'trigonometry.js', gen:'тригонометрии'},
-  constants:   {label:'Константы',  file:'constants.js',   gen:'констант'}
+  constants:   {label:'Константы',  file:'constants.js',   gen:'констант'},
+  calculus:    {label:'Анализ',     file:'calculus.js',     gen:'анализа'}
 };
 
 var DB = window.DB || {};
@@ -943,12 +1006,37 @@ function openModal(id){
   document.getElementById('m-subject').textContent = SUBJECTS[e.subject].label + ' · ' + e.cat;
   document.getElementById('m-file').textContent = e.fileName;
   noteInput(id);
-  lastFocus = document.activeElement;
+  renderRelated(e);
+  if (backdrop.hidden) lastFocus = document.activeElement;
   backdrop.hidden = false;
   backdrop.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   document.getElementById('modal-close').focus();
   try { history.replaceState(null, '', '#' + e.id); } catch (err) {}
+}
+function renderRelated(e){
+  var box = document.getElementById('m-related');
+  if (!box) return;
+  if (!neural.ready || !neural.vectors || !neural.vectors[e.idx] || !neural.vectors[e.idx].length){
+    box.hidden = true; box.innerHTML = ''; return;
+  }
+  var sims = [];
+  ENTRIES.forEach(function(x){
+    if (x.id === e.id) return;
+    var v = neural.vectors[x.idx];
+    if (!v || !v.length) return;
+    sims.push({ e: x, s: cosineSimilarity(neural.vectors[e.idx], v) });
+  });
+  sims.sort(function(a,b){ return b.s - a.s; });
+  var top = sims.slice(0, 4).filter(function(x){ return x.s > 0.45; });
+  if (!top.length){ box.hidden = true; box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="rel-title">Похожие формулы</div><div class="rel-chips">' +
+    top.map(function(x){ return '<button class="rel-chip" type="button" data-id="' + escapeHtml(x.e.id) + '">' + escapeHtml(x.e.name) + '</button>'; }).join('') +
+    '</div>';
+  box.hidden = false;
+  Array.prototype.forEach.call(box.querySelectorAll('.rel-chip'), function(chip){
+    chip.addEventListener('click', function(){ openModal(chip.dataset.id); });
+  });
 }
 function closeModal(){
   if (backdrop.hidden) return;
@@ -1070,27 +1158,67 @@ els.reset.addEventListener('click', function(){
 document.getElementById('db-list').innerHTML = Object.keys(SUBJECTS).map(function(k){ return '<span>' + SUBJECTS[k].file + '</span>'; }).join(' ');
 
 /* ── Quiz ── */
+var QUIZ_LEN = 10;
 var quiz = {
-  mode: 'formula',       // 'formula' — «Какая формула?» | 'name' — «Что это за формула?»
+  mode: 'formula',
+  subject: 'all',
   score: 0, total: 0, streak: 0, best: 0,
-  question: null, answered: false
+  wrong: [],
+  question: null, answered: false,
+  startTime: 0, timerId: null, finished: false
 };
 try { quiz.best = parseInt(localStorage.getItem('privet-mir-quiz-best') || '0', 10) || 0; } catch (err) {}
+function quizPad(n){ return (n < 10 ? '0' : '') + n; }
+function quizTick(){
+  if (!quiz.startTime) return;
+  var s = Math.floor((Date.now() - quiz.startTime) / 1000);
+  document.getElementById('quiz-timer').textContent = quizPad(Math.floor(s / 60)) + ':' + quizPad(s % 60);
+}
+function quizStartTimer(){
+  clearInterval(quiz.timerId);
+  quiz.startTime = Date.now();
+  document.getElementById('quiz-timer').textContent = '0:00';
+  quiz.timerId = setInterval(quizTick, 1000);
+}
+function quizStopTimer(){ clearInterval(quiz.timerId); quiz.timerId = null; }
+function quizPool(){
+  if (quiz.subject === 'all') return ENTRIES;
+  return ENTRIES.filter(function(e){ return e.subject === quiz.subject; });
+}
 function quizUpdate(){
-  document.getElementById('quiz-score').textContent = quiz.score + ' / ' + quiz.total +
-    (quiz.streak > 1 ? '  ·  серия ' + quiz.streak : '');
+  document.getElementById('quiz-score').textContent = quiz.score + ' / ' + quiz.total;
   var pct = quiz.total ? Math.round(quiz.score / quiz.total * 100) : 0;
   document.getElementById('quiz-progress-fill').style.width = pct + '%';
 }
+function quizShowQuestionUI(){
+  document.getElementById('quiz-result').hidden = true;
+  document.getElementById('quiz-question').hidden = false;
+  document.getElementById('quiz-hint').hidden = false;
+  document.getElementById('quiz-choices').hidden = false;
+  document.getElementById('quiz-feedback').hidden = true;
+  document.getElementById('quiz-next').hidden = true;
+  document.getElementById('quiz-mode').hidden = false;
+  document.getElementById('quiz-finish').hidden = false;
+  document.querySelector('.quiz-progress').hidden = false;
+}
 function quizNew(){
-  var e = ENTRIES[Math.floor(Math.random() * ENTRIES.length)];
-  var choices;
-  var sameSubject = ENTRIES.filter(function(x){ return x.subject === e.subject && x.id !== e.id; });
-  var other = ENTRIES.filter(function(x){ return x.subject !== e.subject; });
+  if (quiz.finished) return;
+  if (quiz.total >= QUIZ_LEN){ quizFinish(); return; }
+  var pool = quizPool();
+  var e = pool[Math.floor(Math.random() * pool.length)];
+  var sameCat = pool.filter(function(x){ return x.id !== e.id && x.cat === e.cat; });
+  var sameSubj = pool.filter(function(x){ return x.id !== e.id; });
+  var others = ENTRIES.filter(function(x){ return x.subject !== e.subject; });
+  var cand = sameCat.concat(sameSubj, others);
+  var seen = {}; seen[e.id] = 1;
   var pick = [];
-  var pool = sameSubject.concat(other).sort(function(){ return Math.random() - 0.5; });
-  for (var i = 0; i < 3 && i < pool.length; i++){ pick.push(pool[i]); }
-  choices = [e].concat(pick).sort(function(){ return Math.random() - 0.5; });
+  for (var i = 0; i < cand.length && pick.length < 3; i++){
+    var c = cand[i];
+    if (seen[c.id]) continue;
+    seen[c.id] = 1;
+    pick.push(c);
+  }
+  var choices = [e].concat(pick).sort(function(){ return Math.random() - 0.5; });
   quiz.question = { e: e, choices: choices };
   quiz.answered = false;
   if (quiz.mode === 'formula') {
@@ -1106,8 +1234,7 @@ function quizNew(){
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'quiz-choice';
-    var isCorrect = c.id === e.id;
-    btn.dataset.correct = isCorrect ? '1' : '0';
+    btn.dataset.correct = c.id === e.id ? '1' : '0';
     btn.dataset.name = c.name;
     if (quiz.mode === 'formula') {
       btn.innerHTML = '<span class="q-katex">' + renderFormula(c) + '</span>';
@@ -1134,7 +1261,7 @@ function quizGrade(btn, e){
   });
   if (!correct) btn.classList.add('wrong');
   quiz.total++;
-  if (correct) { quiz.score++; quiz.streak++; } else { quiz.streak = 0; }
+  if (correct) { quiz.score++; quiz.streak++; } else { quiz.streak = 0; quiz.wrong.push(e); }
   if (quiz.streak > 1 && quiz.streak > quiz.best){
     quiz.best = quiz.streak;
     try { localStorage.setItem('privet-mir-quiz-best', String(quiz.best)); } catch (err) {}
@@ -1145,30 +1272,92 @@ function quizGrade(btn, e){
   fb.textContent = correct
     ? '✓ Верно! ' + (quiz.streak === 2 ? 'Держишься на второй!' : 'Серия: ' + quiz.streak + '.')
     : (quiz.mode === 'formula' ? '✗ Неверно. Правильная формула: ' + e.formula : '✗ Неверно. Правильный ответ: ' + e.name + '.');
-  document.getElementById('quiz-next').hidden = false;
+  var nextBtn = document.getElementById('quiz-next');
+  nextBtn.textContent = quiz.total >= QUIZ_LEN ? 'Показать итоги →' : 'Далее →';
+  nextBtn.hidden = false;
   quizUpdate();
+}
+function quizFinish(){
+  quiz.finished = true;
+  quizStopTimer();
+  var secs = quiz.startTime ? Math.floor((Date.now() - quiz.startTime) / 1000) : 0;
+  var pct = quiz.total ? Math.round(quiz.score / quiz.total * 100) : 0;
+  var res = document.getElementById('quiz-result');
+  var html = '<div class="qr-big">' + quiz.score + ' из ' + quiz.total + ' · ' + pct + '%</div>';
+  html += '<div class="qr-sub">Время: ' + quizPad(Math.floor(secs / 60)) + ':' + quizPad(secs % 60) + ' · лучшая серия: ' + quiz.streak + '</div>';
+  if (quiz.wrong.length){
+    html += '<div class="qr-title">Работа над ошибками</div><div class="qr-list">';
+    quiz.wrong.forEach(function(e){
+      html += '<div class="qr-item">✗ <b>' + escapeHtml(e.name) + '</b> — <span class="qr-f">' + renderFormula(e) + '</span></div>';
+    });
+    html += '</div>';
+  } else {
+    html += '<div class="qr-sub">Ошибок нет — отличный результат!</div>';
+  }
+  html += '<div class="qr-actions"><button class="quiz-next" id="quiz-again" type="button">Пройти ещё раз</button></div>';
+  res.innerHTML = html;
+  res.hidden = false;
+  document.getElementById('quiz-question').hidden = true;
+  document.getElementById('quiz-hint').hidden = true;
+  document.getElementById('quiz-choices').hidden = true;
+  document.getElementById('quiz-feedback').hidden = true;
+  document.getElementById('quiz-next').hidden = true;
+  document.getElementById('quiz-mode').hidden = true;
+  document.getElementById('quiz-finish').hidden = true;
+  document.querySelector('.quiz-progress').hidden = true;
+  var again = document.getElementById('quiz-again');
+  if (again) again.addEventListener('click', function(){ quizRestart(); });
+}
+function quizRestart(){
+  quiz.finished = false;
+  quiz.score = 0; quiz.total = 0; quiz.streak = 0; quiz.wrong = [];
+  quizShowQuestionUI();
+  quizStartTimer();
+  quizNew();
 }
 function quizToggleMode(){
   quiz.mode = quiz.mode === 'formula' ? 'name' : 'formula';
   quizNew();
 }
 function quizOpen(){
-  quiz.score = 0; quiz.total = 0; quiz.streak = 0;
+  var sel = document.getElementById('quiz-topic');
+  if (sel && sel.value) quiz.subject = sel.value;
+  quiz.finished = false;
+  quiz.score = 0; quiz.total = 0; quiz.streak = 0; quiz.wrong = [];
+  quizShowQuestionUI();
   document.getElementById('quiz-backdrop').hidden = false;
   document.getElementById('quiz-backdrop').setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  quizStartTimer();
   quizNew();
 }
 function quizClose(){
+  quizStopTimer();
   document.getElementById('quiz-backdrop').hidden = true;
   document.getElementById('quiz-backdrop').setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   try { document.getElementById('quiz-backdrop').querySelector('.quiz-close').focus(); } catch (err) {}
 }
+function quizCreateTopics(){
+  var sel = document.getElementById('quiz-topic');
+  if (!sel) return;
+  var html = '<option value="all">Все предметы</option>';
+  Object.keys(SUBJECTS).forEach(function(k){
+    html += '<option value="' + k + '">' + SUBJECTS[k].label + '</option>';
+  });
+  sel.innerHTML = html;
+  sel.addEventListener('change', function(){
+    quiz.subject = sel.value || 'all';
+    quizRestart();
+  });
+}
 document.getElementById('quiz-open').addEventListener('click', quizOpen);
 document.getElementById('quiz-close').addEventListener('click', quizClose);
 document.getElementById('quiz-mode').addEventListener('click', quizToggleMode);
-document.getElementById('quiz-next').addEventListener('click', function(){ quizNew(); });
+document.getElementById('quiz-next').addEventListener('click', function(){
+  if (quiz.total >= QUIZ_LEN) quizFinish(); else quizNew();
+});
+document.getElementById('quiz-finish').addEventListener('click', quizFinish);
 document.getElementById('quiz-backdrop').addEventListener('click', function(ev){ if (ev.target === this) quizClose(); });
 document.addEventListener('keydown', function(ev){
   if (ev.key === 'Escape'){
@@ -1176,6 +1365,7 @@ document.addEventListener('keydown', function(ev){
     if (!qz.hidden) quizClose();
   }
 });
+quizCreateTopics();
 
 /* ── Personal notes ── */
 var notes = (function(){
